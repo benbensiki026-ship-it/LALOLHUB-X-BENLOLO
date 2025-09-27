@@ -1,0 +1,114 @@
+-- Load Rayfield
+local Rayfield = (loadstring or load)(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Window setup (no key system)
+local Window = Rayfield:CreateWindow({
+   Name = "LALOLHUB x BENLOLOL",
+   Icon = 0,
+   LoadingTitle = "LALOLHUB x BENLOLOL Loading...",
+   LoadingSubtitle = "Tools",
+   ShowText = "LALOLBENX",
+   Theme = "Amethyst",
+   ToggleUIKeybind = "K",
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false,
+   ConfigurationSaving = { Enabled = true, FolderName = nil, FileName = "Big Hub" },
+   Discord = { Enabled = false, Invite = "noinvitelink", RememberJoins = true },
+   KeySystem = false
+})
+
+local function notify(title, content, dur)
+    Rayfield:Notify({ Title = title, Content = content, Duration = dur or 3 })
+end
+
+--------------------------------------------------
+-- Tab 1: Backdoors
+--------------------------------------------------
+local Tab1 = Window:CreateTab("Backdoors", 4483362458)
+Tab1:CreateSection("Main Scanner")
+Tab1:CreateDivider()
+
+Tab1:CreateButton({
+  Name = "01 - Run BenBen Latest Backdoor",
+  Callback = function()
+    notify("Running", "Launching BenBen Latest Backdoor...", 2)
+    local ok, err = pcall(function()
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/benbensiki026-ship-it/Latest-backdoor-scanner/refs/heads/main/Lastest%20backdoor"))()
+    end)
+    if not ok then notify("Failed", "BenBen Error: "..tostring(err), 5) else notify("Success", "BenBen launched", 2) end
+  end
+})
+Tab1:CreateDivider()
+
+Tab1:CreateButton({
+  Name = "02 - Run LALOL Backdoor Scanner",
+  Callback = function()
+    notify("Running", "Launching LALOL Backdoor Scanner...", 2)
+    local ok, err = pcall(function()
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/its-LALOL/LALOL-Hub/main/Backdoor-Scanner/script"))()
+    end)
+    if not ok then notify("Failed", "LALOL Error: "..tostring(err), 5) else notify("Success", "LALOL launched", 2) end
+  end
+})
+Tab1:CreateDivider()
+
+Tab1:CreateButton({
+  Name = "03 - Run IvanTheProtogen Backdoor",
+  Callback = function()
+    notify("Running", "Launching IvanTheProtogen Backdoor...", 2)
+    local ok, err = pcall(function()
+      loadstring(game:HttpGet('https://raw.githubusercontent.com/IvanTheProtogen/BackdoorLegacy/main/main.lua'))();
+    end)
+    if not ok then notify("Failed", "Ivan Error: "..tostring(err), 5) else notify("Success", "Ivan launched", 2) end
+  end
+})
+Tab1:CreateDivider()
+
+--------------------------------------------------
+-- Tab 2: Auto Report (deferred buttons to avoid empty tab)
+--------------------------------------------------
+local Tab2 = Window:CreateTab("Auto Report", 4483362458)
+Tab2:CreateSection("Auto Report Scripts")
+Tab2:CreateDivider()
+
+task.spawn(function()
+    task.wait(0.1) -- ensure the tab is initialized by Rayfield
+
+    Tab2:CreateButton({
+        Name = "Auto Report - Latest",
+        Callback = function()
+            notify("Running", "Launching Auto Report - Latest...", 2)
+            local ok, err = pcall(function()
+                loadstring(game:HttpGet("https://raw.githubusercontent.com/benbensiki026-ship-it/Auto-report-latest/refs/heads/main/Auto%20Report%20Latest"))()
+            end)
+            if not ok then notify("Failed", "AutoReport Latest Error: "..tostring(err), 5) else notify("Success", "Auto Report - Latest launched", 2) end
+        end
+    })
+    Tab2:CreateDivider()
+
+    Tab2:CreateButton({
+        Name = "Auto Report - Official",
+        Callback = function()
+            notify("Running", "Launching Auto Report - Official...", 2)
+            local ok, err = pcall(function()
+                loadstring(game:HttpGet("https://raw.githubusercontent.com/benbensiki026-ship-it/official-Auto-Report/refs/heads/main/Auto%20Report%20Official"))()
+            end)
+            if not ok then notify("Failed", "AutoReport Official Error: "..tostring(err), 5) else notify("Success", "Auto Report - Official launched", 2) end
+        end
+    })
+    Tab2:CreateDivider()
+
+    Tab2:CreateButton({
+        Name = "Auto Report - CF-Trail",
+        Callback = function()
+            notify("Running", "Launching Auto Report - CF-Trail...", 2)
+            local ok, err = pcall(function()
+                loadstring(game:HttpGet('https://raw.githubusercontent.com/CF-Trail/Auto-Report/main/revamp.lua'))()
+            end)
+            if not ok then notify("Failed", "AutoReport CF-Trail Error: "..tostring(err), 5) else notify("Success", "Auto Report - CF-Trail launched", 2) end
+        end
+    })
+    Tab2:CreateDivider()
+end)
+
+print("[LALOLHUB x BENLOLOL] Tabs ready: Backdoors, Auto Report")
